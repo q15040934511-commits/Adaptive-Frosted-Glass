@@ -1,6 +1,6 @@
 # Adaptive Frosted Glass
 
-[简体中文](README.md) | [English](README.en.md)
+[私人研究记忆入口](PRIVATE_LAB_MEMORY.md)
 
 面向 Android 的自适应磨砂玻璃材质研究项目，关注真实的背景漫射、环境自适应、细腻纹理、渲染性能与高品质界面体验。
 
@@ -21,9 +21,14 @@
 5. **性能与兼容性**：为不同 Android 版本设计合理的降级方案，避免不必要的全屏渲染。
 6. **自然交互**：动画应灵敏、有弹性且可中断，不能影响触控反馈。
 
-## Project Case Studies
+## 私人开发记忆
 
-- [Project Case Studies](docs/PROJECT_CASE_STUDIES.md)：逐个拆解 Haze、Cloudy、BlurView、compose-glass、Imla 的用途、关键 API、代码示例、效果解释、优缺点与本项目借鉴结论。
+- [PRIVATE_LAB_MEMORY](PRIVATE_LAB_MEMORY.md)：新对话必须先读的项目恢复入口。
+- [DEVELOPMENT_MEMORY](docs/DEVELOPMENT_MEMORY.md)：历史、设计决策、项目边界和未完成事项。
+- [REFERENCE_DEEP_DIVE](references/REFERENCE_DEEP_DIVE.md)：Haze、Backdrop、Telegram、liquid-glass-react 的源码级研究记录。
+- [SESSION_HANDOFF](docs/SESSION_HANDOFF.md)：新对话接手清单。
+
+> 本仓库是我们的私人研究日志与开发记忆，不是对外宣传文档。
 
 ## Full Research Documentation
 
