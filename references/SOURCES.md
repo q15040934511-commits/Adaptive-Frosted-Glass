@@ -64,3 +64,16 @@
 ## Verification Status
 
 这是一份初步研究登记表。项目状态、Release、许可证文件和兼容性都可能发生变化，正式采用时必须重新核验。本文不构成法律意见。
+
+
+## Source-Level Case Study Index
+
+| 项目 | 重点源码 | 本仓库对应研究 | 主要研究问题 |
+|---|---|---|---|
+| [Haze](https://github.com/chrisbanes/haze) | [README](https://github.com/chrisbanes/haze/blob/main/README.md)、[haze-blur](https://github.com/chrisbanes/haze/tree/main/haze-blur)、[haze-glass](https://github.com/chrisbanes/haze/tree/main/haze-glass) | [Project Case Studies](../docs/PROJECT_CASE_STUDIES.md#1-haze--compose-背景采集与材质化效果) | 背景 source、共享状态、Blur 与 Glass 分离 |
+| [Cloudy](https://github.com/skydoves/Cloudy) | [README](https://github.com/skydoves/Cloudy/blob/main/README.md) | [Project Case Studies](../docs/PROJECT_CASE_STUDIES.md#2-cloudy--自模糊背景模糊渐进模糊) | Self blur、Backdrop blur、渐进模糊、状态与降级 |
+| [BlurView](https://github.com/Dimezis/BlurView) | [PreDrawBlurController.java](https://github.com/Dimezis/BlurView/blob/master/library/src/main/java/eightbitlab/com/blurview/PreDrawBlurController.java)、[BlurView.java](https://github.com/Dimezis/BlurView/blob/master/library/src/main/java/eightbitlab/com/blurview/BlurView.java) | [Project Case Studies](../docs/PROJECT_CASE_STUDIES.md#3-blurview--android-view-层级的背景采集) | View 层级采集、缓冲区复用、Surface 限制 |
+| [compose-glass](https://github.com/angelomarzocchi/compose-glass) | [Glass.kt](https://github.com/angelomarzocchi/compose-glass/blob/main/glass/src/main/kotlin/io/github/angelomarzocchi/glass/Glass.kt)、[GlassShaders.kt](https://github.com/angelomarzocchi/compose-glass/blob/main/glass/src/main/kotlin/io/github/angelomarzocchi/glass/GlassShaders.kt)、[PlainGlass.kt](https://github.com/angelomarzocchi/compose-glass/blob/main/glass/src/main/kotlin/io/github/angelomarzocchi/glass/PlainGlass.kt) | [Project Case Studies](../docs/PROJECT_CASE_STUDIES.md#4-compose-glass--边缘折射灯光与交互式光学玻璃) | AGSL、折射、边缘光、灯光、降级 |
+| [Imla](https://github.com/desugar-64/imla) | [README](https://github.com/desugar-64/imla/blob/main/README.md)、[BlurMatrixBenchmark.kt](https://github.com/desugar-64/imla/blob/main/benchmark/src/main/java/dev/serhiiyaremych/benchmark/BlurMatrixBenchmark.kt) | [Project Case Studies](../docs/PROJECT_CASE_STUDIES.md#5-imla--自建-gpu-背景管线与多层效果组合) | HardwareBuffer、GPU 复合管线、多层效果和基准测试 |
+
+**注意：**源码路径用于定位研究对象；示例代码是本仓库为解释机制而编写的最小用法，不是上游完整实现的复制。
