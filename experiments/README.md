@@ -1,23 +1,23 @@
 # Experiments
 
-This directory is reserved for reproducible prototypes and evaluation results.
+本目录用于保存可复现的原型和评估结果。
 
 ## Rules
 
-- Keep each experiment small and independently testable.
-- Record device model, Android version, SDK level, build toolchain, and source revision.
-- Include before/after screenshots or recordings when available.
-- Record visual quality and performance separately.
-- State limitations and failed approaches; do not report untested assumptions as results.
+- 每项实验尽量保持小规模，并且能够独立测试。
+- 记录设备型号、Android 版本、SDK 级别、构建工具链和源码版本。
+- 条件允许时，提供实验前后的截图或录屏。
+- 将视觉质量与运行性能分开记录。
+- 明确写出限制和失败尝试，不要把未经测试的推测写成实验结论。
 
-## Suggested first experiments
+## Suggested First Experiments
 
-1. Static frosted panel with a controlled backdrop.
-2. Compare blur radius and surface tint independently.
-3. Add low-amplitude stable grain and check for shimmer.
-4. Test a luminance-aware tint adjustment.
-5. Compare a native fallback with a shader-enhanced version.
+1. 使用可控背景制作静态磨砂面板。
+2. 分别比较模糊半径和表面色调。
+3. 加入低强度、稳定的颗粒，并检查是否闪烁。
+4. 测试基于亮度的色调微调。
+5. 比较原生降级方案与 Shader 增强方案。
 
-## Result template
+## Result Template
 
-Create one Markdown file per experiment with goal, setup, implementation, parameters, visual observations, performance observations, compatibility, conclusion, and next step.
+每项实验单独建立一个 Markdown 文件，记录实验目标、测试环境、实现方式、参数、视觉观察、性能观察、兼容性、结论和下一步计划。
