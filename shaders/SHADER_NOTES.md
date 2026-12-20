@@ -2,54 +2,54 @@
 
 ## Purpose
 
-Explore shader-based controls for frosted surfaces without assuming every effect belongs in a shader.
+研究如何通过 Shader 控制磨砂表面的细节，但不预设所有视觉效果都必须由 Shader 完成。
 
-## Candidate operations
+## Candidate Operations
 
-### Luminance-aware tint
+### Luminance-aware Tint
 
-Estimate backdrop brightness and make small, bounded adjustments to surface tint or foreground contrast.
+估算背景亮度，并对表面色调或前景对比度进行小幅、有限的调整。
 
-- Avoid abrupt thresholds.
-- Clamp adaptation to a narrow range.
-- Test mixed bright and dark content.
-- Verify text contrast.
+- 避免使用突兀的亮度阈值。
+- 将自适应幅度限制在较小范围内。
+- 测试明暗内容混合的背景。
+- 检查文字对比度。
 
-### Fine grain
+### Fine Grain
 
-A subtle noise term may reduce overly smooth gradients or quantization.
+细微噪声可以改善过于平滑的渐变，或缓解部分量化问题。
 
-- Keep amplitude low.
-- Prefer stable or temporally coherent noise.
-- Avoid visible crawling during animation.
-- Evaluate at native display resolution.
+- 保持较低的颗粒强度。
+- 优先考虑稳定或时间连续的噪声。
+- 避免动画过程中出现明显的颗粒游动。
+- 在设备原生分辨率下评估。
 
-### Edge response
+### Edge Response
 
-A soft boundary response can help the material read as a surface. Use a clear geometric mask or boundary, not arbitrary bright outlines.
+柔和的边界响应可以帮助材质呈现出真实表面感。应使用明确的几何遮罩或边界信息，而不是随意添加明亮描边。
 
 ### Refraction
 
-Refraction is optional. The base material must look convincing without it. Strong displacement or RGB channel separation is outside the default direction.
+折射属于可选效果。基础材质必须在没有折射的情况下也足够可信。强烈位移或 RGB 通道分离不属于默认设计方向。
 
-## Pipeline questions
+## Pipeline Questions
 
-- Where does the backdrop texture come from?
-- Is it captured every frame or updated only when needed?
-- What is the coordinate system?
-- How are clipping and rounded corners handled?
-- Can operations be combined without reducing quality?
-- What happens when the shader is unsupported?
-- What is the measured GPU cost on target devices?
+- 背景纹理从哪里获取？
+- 是每帧采集，还是仅在需要时更新？
+- 使用什么坐标系？
+- 如何处理裁剪和圆角？
+- 能否在不降低质量的前提下合并处理步骤？
+- Shader 不受支持时如何降级？
+- 在目标设备上的 GPU 成本是多少？
 
-## AGSL constraints
+## AGSL Constraints
 
-AGSL is available on Android 13 / API 33 and later. Keep shader code behind API checks and provide a non-AGSL fallback.
+AGSL 适用于 Android 13 / API 33 及以上。Shader 代码必须放在 API 能力检查之后，并提供不依赖 AGSL 的降级方案。
 
-A shader cannot access arbitrary window contents by itself. The application must supply the appropriate input data through a supported rendering path.
+Shader 本身不能任意读取窗口中的所有内容。应用必须通过受支持的渲染路径提供正确的输入数据。
 
-## Experiment record template
+## Experiment Record Template
 
-Record experiment ID and date, device/API level, shader revision, input scene, parameters, screenshots, frame pacing, memory observations, visual defects, and the decision to keep, revise, or discard.
+每次实验都应记录实验编号与日期、设备和 API 级别、Shader 版本、输入场景、参数、截图、帧时间、内存观察、视觉缺陷，以及保留、修改或废弃该方案的决定。
 
-No shader implementation is validated until it has been built and tested on a real target.
+在真实目标设备上完成构建和测试之前，不应将 Shader 实现标记为已验证。
