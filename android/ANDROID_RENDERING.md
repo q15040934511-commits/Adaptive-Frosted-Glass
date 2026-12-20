@@ -1,59 +1,61 @@
 # Android Rendering Notes
 
-This is an architecture note, not a device compatibility guarantee.
+本文用于记录 Android 渲染架构研究，不构成设备兼容性保证。
 
 ## Platform APIs
 
 ### RenderEffect
 
-Android's `RenderEffect` can apply effects such as blur to rendered content. It is available from Android 12 / API 31.
+Android 的 `RenderEffect` 可以对已渲染内容应用模糊等效果，适用版本为 Android 12 / API 31 及以上。
 
-Applying a blur to a view's own rendered content is not automatically the same as sampling arbitrary content behind that view. A true backdrop effect needs an appropriate capture or rendering architecture.
+对 View 自身已经渲染的内容应用模糊，并不自动等同于采样该 View 后方的任意画面。真正的背景模糊需要合适的画面采集或渲染架构。
 
 ### RuntimeShader / AGSL
 
-Android's `RuntimeShader` and Android Graphics Shading Language (AGSL) are available from Android 13 / API 33.
+Android 的 `RuntimeShader` 和 Android Graphics Shading Language（AGSL）适用于 Android 13 / API 33 及以上。
 
-Potential uses include subtle grain, tint and luminance response, edge shading, and combining selected material operations. Shader availability does not solve input texture capture, coordinate spaces, invalidation, or GPU cost.
+可研究的用途包括细微颗粒、色调与亮度响应、边缘阴影，以及组合部分材质处理步骤。但 Shader API 本身并不能解决输入纹理采集、坐标空间、刷新时机和 GPU 成本问题。
 
-### Window background blur
+### Window Background Blur
 
-Window-level background blur affects window composition under platform-defined conditions. It is not a universal way to blur arbitrary content behind any child view in the same window.
+窗口级背景模糊作用于系统定义条件下的窗口合成效果。它不是一种能够通用于同一窗口中任意子 View 的背景模糊方式。
 
-## Compatibility strategy
+## Compatibility Strategy
 
-| Platform level | Research direction |
+| 系统版本 | 研究方向 |
 | --- | --- |
-| API 33+ | Evaluate AGSL and platform rendering effects |
-| API 31–32 | Evaluate RenderEffect-based options and non-AGSL alternatives |
-| API 24–30 | Provide a simpler fallback, such as a translucent surface with tuned contrast and optional preprocessed blur |
-| Any version | Preserve readable content and stable touch interaction |
+| API 33+ | 评估 AGSL 与平台渲染效果 |
+| API 31–32 | 评估基于 RenderEffect 的方案及非 AGSL 替代方式 |
+| API 24–30 | 提供更简单的降级方案，例如调整透明表面、对比度，或使用预处理模糊 |
+| 所有版本 | 保证内容可读和触控交互稳定 |
 
-This is a planning guide, not a claim that one implementation has been verified on every API level.
+这是一份开发规划，并不表示某一种实现已经在所有 API 版本上完成验证。
 
-## Existing app integration
+## Existing App Integration
 
-Identify whether the target screen uses XML Views, Jetpack Compose, a mixed hierarchy, SurfaceView, TextureView, camera preview, or other independently composed surfaces. These affect what can be captured and blurred. Do not assume a normal view blur pipeline can sample camera or video surfaces correctly.
+开始集成前，需要确认目标页面使用的是 XML Views、Jetpack Compose、混合视图层级、SurfaceView、TextureView、相机预览，还是其他独立合成的画面。这些因素会影响画面能否被正确采集和模糊。
 
-## Performance rules
+不要默认普通 View 模糊管线能够正确采样相机或视频画面。
 
-- Avoid repeatedly capturing or blurring the entire screen if only a small region needs the effect.
-- Reuse intermediate buffers where safe.
-- Limit invalidation to changes that affect the glass.
-- Avoid large temporary bitmap allocations during scrolling.
-- Measure frame pacing, not only average FPS.
-- Test on the target device under sustained use.
+## Performance Rules
 
-## Before adding a dependency
+- 如果只需要模糊局部区域，就不要反复采集或模糊整个屏幕。
+- 在安全的前提下复用中间缓冲区。
+- 只在玻璃效果确实需要更新时触发重绘。
+- 滚动过程中避免大量临时 Bitmap 分配。
+- 不要只看平均 FPS，还要测量帧时间是否稳定。
+- 必须在目标设备上进行持续运行测试。
 
-1. Check license and attribution requirements.
-2. Check maintenance and release history.
-3. Compare Kotlin, AGP, Gradle, Compose, and SDK requirements.
-4. Check minSdk and fallback behavior.
-5. Build a minimal sample before integrating.
-6. Record exact tested versions and results.
+## Before Adding a Dependency
 
-## Platform references
+1. 检查许可证和署名要求。
+2. 检查项目维护情况与发布记录。
+3. 对比 Kotlin、AGP、Gradle、Compose 和 SDK 要求。
+4. 检查 minSdk 与降级行为。
+5. 先构建最小示例，再考虑集成。
+6. 记录准确的测试版本和结果。
+
+## Platform References
 
 - RenderEffect: https://developer.android.com/reference/android/graphics/RenderEffect
 - RuntimeShader: https://developer.android.com/reference/android/graphics/RuntimeShader
