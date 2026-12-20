@@ -1,61 +1,61 @@
 # Adaptive Frosted Glass
 
-Research and experiments for adaptive frosted-glass materials, Android rendering, shaders, and high-quality glass UI.
+面向 Android 的自适应磨砂玻璃材质研究项目，关注真实的背景漫射、环境自适应、细腻纹理、渲染性能与高品质界面体验。
 
-> **Project status:** Research foundation. This repository documents design goals, technical options, compatibility constraints, and upstream references. It does not yet claim to contain a production-ready glass renderer.
+> **项目状态：研究基础阶段。** 当前仓库整理了设计目标、技术路线、兼容性约束和上游参考资料，尚未提供可用于正式产品的完整玻璃渲染器。
 
 ## Vision
 
-Build a refined, performant, Android-friendly frosted-glass material system that responds naturally to its visual environment.
+构建一套细腻、自然、高性能且适配不同 Android 设备的磨砂玻璃材质方案，使玻璃表面能够根据周围画面自然调整。
 
-The primary target is **adaptive frosted glass**, not exaggerated liquid-glass distortion.
+项目的核心方向是 **Adaptive Frosted Glass（自适应磨砂玻璃）**，而不是夸张的液态折射效果。
 
-### Design priorities
+### Design Priorities
 
-1. **Authentic diffusion** — soften and diffuse the background rather than merely placing a translucent layer over it.
-2. **Environmental adaptation** — adjust tint, contrast, and edge treatment according to the backdrop while keeping content readable.
-3. **Fine, stable texture** — use subtle grain only where it improves the material; avoid crawling noise.
-4. **Natural edges and highlights** — restrained edge light, without heavy outlines or artificial glow.
-5. **Performance and compatibility** — provide sensible Android-version fallbacks and avoid unnecessary full-screen rendering.
-6. **Clear interaction** — motion should feel responsive and spring-like without distracting from the material.
+1. **真实漫射**：让背景细节经过柔和扩散，而不是简单叠加一层半透明颜色。
+2. **环境自适应**：根据背景亮度和对比度调整色调与边缘表现，同时保证文字清晰。
+3. **稳定的细腻纹理**：只在确实改善质感时加入微弱颗粒，避免噪点闪烁。
+4. **自然的边缘与高光**：用克制的边缘光塑造玻璃，不使用厚重描边或夸张光晕。
+5. **性能与兼容性**：为不同 Android 版本设计合理的降级方案，避免不必要的全屏渲染。
+6. **自然交互**：动画应灵敏、有弹性且可中断，不能影响触控反馈。
 
-## Repository structure
+## Repository Structure
 
-| Directory | Purpose |
+| Directory | 内容 |
 | --- | --- |
-| `docs/` | Research summaries and design principles |
-| `materials/` | Material definitions and visual targets |
-| `android/` | Android rendering and compatibility notes |
-| `shaders/` | Shader concepts and implementation notes |
-| `experiments/` | Future prototypes and evaluation records |
-| `references/` | Upstream projects, licenses, and source links |
+| `docs/` | 研究总览与设计方向 |
+| `materials/` | 材质定义与视觉标准 |
+| `android/` | Android 渲染方式与兼容性记录 |
+| `shaders/` | 着色器研究与实现笔记 |
+| `experiments/` | 后续原型与测试记录 |
+| `references/` | 上游项目、许可证与资料来源 |
 
-## Current technical direction
+## Technical Direction
 
-- Treat backdrop blur, surface tint, grain, contrast adaptation, and edge treatment as separate controllable layers.
-- Evaluate native Android rendering APIs before adopting a third-party dependency.
-- Keep API-specific effects behind capability checks and provide graceful fallbacks.
-- Prototype and measure before describing any effect as production-ready.
+- 将背景模糊、表面色调、颗粒、对比度自适应和边缘处理视为可独立调节的组成部分。
+- 优先研究 Android 原生渲染能力，再决定是否引入第三方依赖。
+- 对依赖系统版本的效果进行能力检查，并提供平稳的降级表现。
+- 先制作原型并进行测量，再讨论是否达到正式产品使用标准。
 
-Start with [Research overview](docs/RESEARCH_OVERVIEW.md), [Material principles](materials/MATERIAL_PRINCIPLES.md), and [Android rendering notes](android/ANDROID_RENDERING.md).
+建议从 [Research Overview](docs/RESEARCH_OVERVIEW.md)、[Material Principles](materials/MATERIAL_PRINCIPLES.md) 和 [Android Rendering Notes](android/ANDROID_RENDERING.md) 开始阅读。
 
-## Important scope note
+## Scope and Licensing
 
-Referenced libraries remain the work of their respective authors and retain their own licenses. See [References and license notes](references/SOURCES.md).
+这里引用的第三方项目仍归各自作者所有，并遵循其对应许可证。请查看 [Sources and License Register](references/SOURCES.md)。
 
-No project-wide open-source license has been selected yet. Until one is added, do not assume that this repository's original contents are licensed for unrestricted reuse.
+本仓库尚未选择项目级开源许可证。在正式添加许可证之前，请不要默认本仓库原创内容可以被任意复制或再发布。
 
 ## Roadmap
 
-- [x] Establish design goals and research structure
-- [x] Record initial Android rendering constraints
-- [x] Record upstream references and license cautions
-- [ ] Build a minimal static frosted-surface prototype
-- [ ] Compare blur, tint, grain, and edge treatments independently
-- [ ] Measure frame time, memory use, and thermal impact
-- [ ] Add Android-version fallbacks and accessibility checks
-- [ ] Publish reproducible demos and test results
+- [x] 建立设计目标与研究目录
+- [x] 整理初步 Android 渲染限制
+- [x] 记录上游参考项目与许可证注意事项
+- [ ] 制作最小化静态磨砂表面原型
+- [ ] 分别比较模糊、色调、颗粒与边缘效果
+- [ ] 测量帧耗时、内存占用与持续运行时的温度表现
+- [ ] 补充 Android 版本降级方案与无障碍检查
+- [ ] 发布可复现的 Demo 和测试结果
 
-## Status
+## Current Status
 
-Research documentation is being organized. No device compatibility or performance benchmark is claimed until a reproducible test has been run.
+目前完成的是研究文档整理。尚未完成真实设备兼容性测试或性能基准测试，因此不会将任何效果描述为已经通过设备验证。
