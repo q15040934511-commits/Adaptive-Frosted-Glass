@@ -1,5 +1,7 @@
 # Adaptive Frosted Glass
 
+[简体中文](README.md) | [English](README.en.md)
+
 面向 Android 的自适应磨砂玻璃材质研究项目，关注真实的背景漫射、环境自适应、细腻纹理、渲染性能与高品质界面体验。
 
 > **项目状态：研究基础阶段。** 当前仓库整理了设计目标、技术路线、兼容性约束和上游参考资料，尚未提供可用于正式产品的完整玻璃渲染器。
@@ -18,6 +20,17 @@
 4. **自然的边缘与高光**：用克制的边缘光塑造玻璃，不使用厚重描边或夸张光晕。
 5. **性能与兼容性**：为不同 Android 版本设计合理的降级方案，避免不必要的全屏渲染。
 6. **自然交互**：动画应灵敏、有弹性且可中断，不能影响触控反馈。
+
+## Full Research Documentation
+
+本仓库现已增加完整研究报告、Android 实现蓝图、AGSL Shader 研究样例和可复现实验测试规范。建议按以下顺序阅读：
+
+1. [Research Report](docs/RESEARCH_REPORT.md)：研究问题、材质模型、候选方案、技术决策与研究过程。
+2. [Implementation Blueprint](android/IMPLEMENTATION_BLUEPRINT.md)：模块划分、Kotlin 参考代码、代码解释、降级策略和实施阶段。
+3. [AGSL Shader Experiments](shaders/AGSL_EXPERIMENTS.md)：表面染色、稳定颗粒、亮度探针的 Shader 样例及局限。
+4. [Reproducible Test Protocol](experiments/TEST_PROTOCOL.md)：测试场景、变量矩阵、性能指标、可读性检查和结果模板。
+
+**证据状态说明：**上述代码样例尚未在目标 Android 工程中构建；它们是研究样例，不应被当作已经验证的产品代码。所有真实设备数据必须在实验后填写。
 
 ## Repository Structure
 
