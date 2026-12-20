@@ -1,56 +1,56 @@
 # Material Principles
 
-## Target appearance
+## Target Appearance
 
-A clean, neutral, high-quality frosted surface:
+目标是干净、中性、细腻且具有真实磨砂质感的玻璃表面：
 
-- Softly diffused background detail
-- Gentle light transmission
-- Neutral or context-aware tint
-- Fine, unobtrusive surface texture
-- Natural boundaries
-- Clear foreground content
+- 背景细节经过柔和漫射
+- 光线能够自然透过表面
+- 色调保持中性，或根据环境轻微调整
+- 表面具有细微、不抢眼的纹理
+- 边界自然
+- 前景内容清晰可读
 
-The default direction is bright, restrained, and refined. Strongly colored opaque blur is not the target.
+默认视觉方向是明亮、克制、精致。浓重彩色且不透明的模糊面板不属于本项目的目标效果。
 
-## Material controls
+## Material Controls
 
-| Control | Intended role | Common failure |
+| 参数 | 作用 | 常见问题 |
 | --- | --- | --- |
-| Diffusion / blur | Soften backdrop detail | Excessive blur resembles flat fog |
-| Tint | Give the surface a coherent tone | Too much tint hides the backdrop |
-| Opacity | Balance content and background | High opacity removes the glass impression |
-| Grain | Break up overly smooth gradients | Excess grain looks dirty or noisy |
-| Contrast adaptation | Preserve readability | Aggressive adaptation causes color pumping |
-| Edge light | Define the surface boundary | Bright rims look plastic |
-| Refraction | Optional optical cue | Strong distortion distracts |
+| Diffusion / Blur | 柔化背景细节 | 模糊过强会变成一片平坦的雾 |
+| Tint | 统一表面色调 | 色调过重会遮住背景 |
+| Opacity | 平衡前景与背景 | 不透明度过高会失去玻璃感 |
+| Grain | 打破过于平滑的渐变 | 颗粒过强会显得脏或粗糙 |
+| Contrast Adaptation | 保证内容可读 | 自适应过于激进会造成颜色跳变 |
+| Edge Light | 表现玻璃边界 | 过亮的边缘会显得像塑料 |
+| Refraction | 可选的光学提示 | 失真过强会分散注意力 |
 
-## Adaptive behavior
+## Adaptive Behavior
 
-Adaptation should be gradual. Avoid sudden changes when the backdrop moves between bright and dark areas.
+环境自适应应当平缓进行。背景从明亮区域移动到暗色区域时，材质不能突然改变。
 
-Possible inputs include local backdrop luminance and contrast. Clamp adaptation to a narrow, documented range and test text contrast.
+可以将背景局部亮度和对比度作为输入。自适应幅度应限制在经过记录的合理范围内，并持续检查文字对比度。
 
-## Texture guidance
+## Texture Guidance
 
-- Prefer subtle, spatially coherent grain.
-- Avoid independent random noise changing every frame.
-- If animated texture is explored, measure shimmer.
-- Do not use grain to conceal poor blur quality or banding.
+- 优先使用细微且空间连续的颗粒。
+- 避免每一帧都完全随机变化的噪声。
+- 如果研究动态纹理，必须检查是否出现闪烁。
+- 不要用颗粒掩盖模糊质量差或渐变色带问题。
 
-## Motion guidance
+## Motion Guidance
 
-- Touch feedback should begin immediately.
-- Spring-like transitions may be used for selection indicators and surface movement.
-- Animations should be interruptible and settle cleanly.
-- Avoid continuous expensive rendering when the scene is static.
+- 触控反馈应立即开始。
+- 选中指示器和表面移动可以使用弹簧式过渡。
+- 动画应允许中途打断，并能够自然稳定下来。
+- 场景静止时，避免持续执行高成本渲染。
 
-## Visual review checklist
+## Visual Review Checklist
 
-- Does the background still read as a scene?
-- Does the surface look frosted rather than merely translucent?
-- Is tint neutral and controlled?
-- Is grain almost invisible at normal viewing distance?
-- Are edges visible without looking outlined?
-- Is text readable on light and dark backdrops?
-- Does the effect remain stable during scrolling?
+- 背景是否仍然能辨认出原本的场景？
+- 表面看起来是否像磨砂玻璃，而不只是半透明面板？
+- 色调是否中性且可控？
+- 在正常观看距离下，颗粒是否足够细微？
+- 边缘是否清晰，但没有明显描边感？
+- 在明亮和暗色背景上，文字是否都清楚？
+- 滚动过程中效果是否稳定？
