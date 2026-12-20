@@ -1,7 +1,7 @@
 # Materials
 
-This directory defines the visual behavior and quality criteria for glass surfaces.
+本目录用于定义玻璃表面的视觉表现、材质参数和质量标准。
 
-Start with [Material Principles](MATERIAL_PRINCIPLES.md). Future files may document named material presets, parameter ranges, accessibility tests, and visual comparisons.
+请先阅读 [Material Principles](MATERIAL_PRINCIPLES.md)。后续可以在这里补充不同材质预设、参数范围、无障碍测试和视觉对比。
 
-Do not add a preset merely because it looks dramatic in one screenshot. Evaluate it against varied backdrops, moving content, and readable foreground controls.
+不要仅仅因为某个预设在单张截图中显得炫目，就将它加入正式方案。每种材质都应在不同背景、动态内容和可读控件上进行检查。
