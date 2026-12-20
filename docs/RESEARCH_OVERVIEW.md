@@ -1,64 +1,64 @@
 # Research Overview
 
-## 1. Research question
+## 1. Research Question
 
-How can an Android interface create convincing frosted glass that remains readable, stable, responsive, and efficient across devices?
+如何在 Android 界面中实现可信、清晰、稳定、响应迅速且运行高效的磨砂玻璃效果？
 
-The project focuses on background diffusion, surface response, texture, edge behavior, and rendering cost.
+研究重点包括背景漫射、表面响应、微观纹理、边缘表现和渲染成本。
 
-## 2. Working model
+## 2. Working Model
 
-Treat the result as a composition of independently tunable layers:
+将最终材质拆分为若干可以独立研究和调节的部分：
 
-1. **Backdrop capture** — obtain the pixels allowed to appear behind the glass.
-2. **Diffusion** — blur or otherwise soften those pixels.
-3. **Surface response** — apply a restrained translucent tint and control contrast.
-4. **Microtexture** — add subtle, stable grain only when it improves the appearance.
-5. **Boundary treatment** — use restrained highlights or soft shading to define the surface.
-6. **Content layer** — keep text, icons, and controls legible above the material.
+1. **Backdrop Capture（背景采集）**：获取允许显示在玻璃后方的画面像素。
+2. **Diffusion（漫射）**：通过模糊或其他方式柔化背景细节。
+3. **Surface Response（表面响应）**：叠加克制的半透明色调，并控制整体对比度。
+4. **Microtexture（微观纹理）**：仅在确实有帮助时加入细腻、稳定的颗粒。
+5. **Boundary Treatment（边界处理）**：用柔和阴影或高光表现玻璃表面边缘。
+6. **Content Layer（内容层）**：确保文字、图标和控件始终位于材质上方且清晰可读。
 
-These are conceptual layers, not a requirement for six GPU passes. Combine operations only when quality and performance remain acceptable.
+以上是概念层次，并不意味着必须执行六次独立 GPU 渲染。只要不损害质量和性能，可以合并处理步骤。
 
-## 3. Design principles
+## 3. Design Principles
 
-- Frosting should be visible through diffusion, not opacity alone.
-- The backdrop should remain recognizable without competing with foreground content.
-- Tint should not turn neutral glass into a strongly colored panel.
-- Grain should not shimmer, crawl, or dominate the feature.
-- Edge highlights should be subtle and consistent.
-- Motion should be interruptible and should not delay touch feedback.
-- A fallback should preserve hierarchy and readability if blur is unavailable.
+- 磨砂感应主要来自背景漫射，而不是单纯提高不透明度。
+- 背景应当仍然具有可辨识的内容，但不能干扰前景信息。
+- 色调应保持克制，不能把中性玻璃变成浓重的彩色面板。
+- 颗粒不能闪烁、游动或喧宾夺主。
+- 边缘高光应当细腻且稳定。
+- 动画必须能够及时响应触控，并支持中途打断。
+- 当设备不支持模糊效果时，降级方案仍需保证层级和可读性。
 
-## 4. Candidate implementation paths
+## 4. Candidate Implementation Paths
 
-### Native Android rendering
+### Native Android Rendering
 
-Investigate platform capabilities such as `RenderEffect` and `RuntimeShader`, with API-level checks. These APIs solve different parts of the problem.
+研究 `RenderEffect`、`RuntimeShader` 等平台能力，并根据 Android API 级别进行判断。这些 API 的用途并不相同，不能互相替代。
 
-### Jetpack Compose libraries
+### Jetpack Compose Libraries
 
-Study surface APIs, state handling, rendering architecture, and fallback strategy. Check exact version requirements before adding dependencies.
+研究材质 API、状态管理、渲染架构和降级策略。引入依赖之前，必须核对准确的版本要求。
 
-### View-based blur libraries
+### View-based Blur Libraries
 
-Useful for existing XML interfaces, but their capture model and compatibility constraints must be checked. Do not assume they blur every kind of surface.
+这类方案可为现有 XML 界面提供参考，但必须检查其画面采集方式与兼容性，不能认为它们可以模糊所有类型的画面。
 
-### Custom GPU pipeline
+### Custom GPU Pipeline
 
-A custom shader or texture pipeline may offer control over grain and surface response, but adds complexity, device variability, and performance risks.
+自定义 Shader 或纹理处理管线可以提供更细致的颗粒和表面控制，但也会增加实现复杂度、设备差异和性能风险。
 
-## 5. Evaluation checklist
+## 5. Evaluation Checklist
 
-For every prototype, record device model, Android version, API level, rendering backend, backdrop type, blur settings, tint, grain, frame pacing, memory, thermal behavior, text contrast, and fallback behavior.
+每次原型测试都应记录：设备型号、Android 版本、API 级别、渲染后端、背景类型、模糊参数、色调、颗粒、帧时间、内存、温度表现、文字对比度以及降级表现。
 
-## 6. Current conclusions
+## 6. Current Conclusions
 
-- A large blur radius alone does not guarantee convincing frosted glass.
-- Grain should be restrained and temporally stable.
-- Window-level background blur is not a general-purpose child-view backdrop blur.
-- Modern rendering APIs require version-aware implementation.
-- Third-party libraries are references until license, maintenance, and compatibility are checked.
+- 单纯增大模糊半径，并不能保证获得可信的磨砂玻璃质感。
+- 颗粒效果应当克制，并保持时间上的稳定。
+- Window 级背景模糊不等于可以对同一窗口内任意子 View 背后的内容进行模糊。
+- 现代渲染 API 需要根据系统版本进行适配。
+- 第三方库目前仅作为研究参考；正式采用前仍需核对许可证、维护状态和兼容性。
 
-## 7. Evidence status
+## 7. Evidence Status
 
-This document records design and architecture conclusions from source review. It is not a completed benchmark, device test, or production implementation.
+本文记录的是基于资料审阅形成的设计与架构结论，并不代表已经完成性能基准测试、真实设备测试或正式产品实现。
