@@ -72,3 +72,39 @@
 ## Current Status
 
 目前完成的是研究文档整理。尚未完成真实设备兼容性测试或性能基准测试，因此不会将任何效果描述为已经通过设备验证。
+
+
+## Complete Research Library
+
+本仓库按研究流程组织，不是单篇简介。建议从研究方法开始，再阅读架构、算法、材质、性能与实验规范。
+
+### Research Process
+- [Research Methodology](docs/RESEARCH_METHOD.md)：从需求定义到结论复核的完整研究流程、研究假设、决策记录与研究诚信规则。
+- [Research Report](docs/RESEARCH_REPORT.md)：核心研究报告，解释研究问题、材质模型、候选路线和技术边界。
+- [Decision Matrix](docs/DECISION_MATRIX.md)：Window blur、RenderEffect、自建背景管线与第三方库的逐项比较。
+- [Failure Analysis](docs/FAILURE_ANALYSIS.md)：失败模式、风险、排查顺序与回归规范。
+- [Glossary](docs/GLOSSARY.md)：关键图形学与 Android 渲染术语。
+
+### Algorithms and Material
+- [Blur Algorithms](algorithms/BLUR_ALGORITHMS.md)：Box、Gaussian、Separable、Downsample/Upsample、边界与色彩空间研究。
+- [Adaptive Surface](algorithms/ADAPTIVE_SURFACE.md)：亮度采样、自适应映射、时间平滑与可读性保护。
+- [Material Evaluation](materials/MATERIAL_EVALUATION.md)：漫射、色调、透明度、颗粒、边缘与动态稳定性的评价框架。
+- [Material Principles](materials/MATERIAL_PRINCIPLES.md)：材质分层与基本原则。
+
+### Android Engineering
+- [Implementation Blueprint](android/IMPLEMENTATION_BLUEPRINT.md)：模块结构、Kotlin 示例、代码解释与实施阶段。
+- [Backdrop Capture](android/BACKDROP_CAPTURE.md)：View、SurfaceView、TextureView、相机和视频背景的采集边界。
+- [Android Rendering](android/ANDROID_RENDERING.md)：Android 图形 API 和渲染路径。
+- [AGSL Experiments](shaders/AGSL_EXPERIMENTS.md)：Shader 样例、输入条件、代码解释和实验设计。
+
+### Validation and Delivery
+- [Performance Model](performance/PERFORMANCE_MODEL.md)：像素面积、模糊、纹理带宽、同步和内存生命周期分析。
+- [Compatibility Matrix](compatibility/COMPATIBILITY_MATRIX.md)：API 能力边界、设备矩阵与降级等级。
+- [Test Protocol](experiments/TEST_PROTOCOL.md)：可复现实验步骤、视觉对照组、性能与可读性测试。
+- [Research Roadmap](ROADMAP.md)：从资料研究到 Android Demo 和实测发布的阶段计划。
+- [Reference Review](references/REFERENCE_REVIEW.md)：第三方项目的源码、许可证和维护状态审查规则。
+- [Sources](references/SOURCES.md)：外部资料入口。
+
+## Research Status
+
+当前已完成的是研究框架、技术分析文档和待验证代码样例。Android Demo、背景采集可行性、Shader 编译、实体设备视觉测试与性能测试仍在待办阶段。仓库不会用虚构数据填充测试结果。
