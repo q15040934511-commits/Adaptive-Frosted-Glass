@@ -21,6 +21,10 @@
 5. **性能与兼容性**：为不同 Android 版本设计合理的降级方案，避免不必要的全屏渲染。
 6. **自然交互**：动画应灵敏、有弹性且可中断，不能影响触控反馈。
 
+## Project Case Studies
+
+- [Project Case Studies](docs/PROJECT_CASE_STUDIES.md)：逐个拆解 Haze、Cloudy、BlurView、compose-glass、Imla 的用途、关键 API、代码示例、效果解释、优缺点与本项目借鉴结论。
+
 ## Full Research Documentation
 
 本仓库现已增加完整研究报告、Android 实现蓝图、AGSL Shader 研究样例和可复现实验测试规范。建议按以下顺序阅读：
